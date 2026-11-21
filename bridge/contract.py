@@ -275,6 +275,23 @@ def _longest_text(obj: dict, where: str, original: str, max_bytes: int) -> tuple
     return best
 
 
+def _cap_strings(value: Any, limit: int, depth: int = 0) -> Any:
+    """Copy ``value`` with any string longer than ``limit`` characters cut down.
+
+    This runs before serialization so a 100 MB field is not passed through
+    ``json.dumps``. The later byte fit still applies to the wrapper.
+    """
+    if depth > 32:
+        return None
+    if isinstance(value, str):
+        return value[:limit] if len(value) > limit else value
+    if isinstance(value, dict):
+        return {key: _cap_strings(item, limit, depth + 1) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_cap_strings(item, limit, depth + 1) for item in value]
+    return value
+
+
 def encode_bounded(body: dict, max_bytes: int) -> bytes | None:
     """UTF-8 JSON of ``body`` that is at most ``max_bytes``.
 
@@ -282,6 +299,7 @@ def encode_bounded(body: dict, max_bytes: int) -> bytes | None:
     the wrapper. Returns None when even a stub body cannot fit. Callers treat
     that as a permanent reject so one oversized event cannot block the loop.
     """
+    body = _cap_strings(body, max(1, max_bytes))
     try:
         raw = dumps_utf8(body)
         obj = json.loads(raw.decode("utf-8"))

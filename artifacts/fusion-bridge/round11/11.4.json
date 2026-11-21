@@ -1,0 +1,13 @@
+{
+  "ts": "2026-11-20T19:58:07.570697-05:00",
+  "case": "11.4",
+  "title": "both shims bind one port",
+  "result": "pass",
+  "detail": "The second bind raised EADDRINUSE. avrone_shim.py and cognitive_bridge_standalone.py catch OSError at startup and exit 1.",
+  "simulated": "The bind used bridge.listen.claim_loopback, the same loopback bind the stand-ins perform. Flask and uvicorn were not started.",
+  "traceback": null,
+  "extra": {
+    "errno": 98,
+    "port": 46801
+  }
+}

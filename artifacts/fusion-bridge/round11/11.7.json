@@ -1,0 +1,18 @@
+{
+  "ts": "2026-11-20T19:58:09.498916-05:00",
+  "case": "11.7",
+  "title": "/proc/self/fd unreadable",
+  "result": "pass",
+  "detail": "The relay does not read /proc/self/fd. The soak RSS reader returned unreadable=1 when /proc reads raised EACCES, and the relay still forwarded.",
+  "simulated": "Path.read_text raised PermissionError for any /proc path. A direct listdir of /proc/self/fd was readable=True (None).",
+  "traceback": null,
+  "extra": {
+    "listdir_worked": true,
+    "listdir_error": null,
+    "rss": {
+      "vm_rss_kb": 0,
+      "vm_hwm_kb": 0,
+      "unreadable": 1
+    }
+  }
+}

@@ -25,12 +25,17 @@ projections are not posted again. Restart dedup is the state file at
 from __future__ import annotations
 
 import contextvars
+import fcntl
+import gzip
+import io
 import json
 import logging
 import math
 import os
 import socket
+import threading
 import time
+import traceback
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -264,6 +269,30 @@ def _read_capped(stream, limit: int = MAX_RESPONSE_BYTES) -> tuple[bytes, bool]:
     return b"".join(chunks), False
 
 
+def _unwrap_body(payload: bytes, headers) -> tuple[bytes, bool, bool]:
+    """Return ``(body, overflow, bad)``.
+
+    A gzip body is inflated only up to ``MAX_RESPONSE_BYTES``. The relay does
+    not send ``Accept-Encoding``, so this is an unsolicited encoding from a
+    proxy or a peer. Any other encoding is rejected.
+    """
+    encoding = ""
+    if headers is not None:
+        encoding = str(headers.get("Content-Encoding") or "").strip().lower()
+    if encoding in ("", "identity"):
+        return payload, False, False
+    if encoding != "gzip":
+        return payload, False, True
+    try:
+        with gzip.GzipFile(fileobj=io.BytesIO(payload)) as handle:
+            out = handle.read(MAX_RESPONSE_BYTES + 1)
+    except Exception:
+        return payload, False, True
+    if len(out) > MAX_RESPONSE_BYTES:
+        return b"", True, False
+    return out, False, False
+
+
 def _request(
     method: str,
     url: str,
@@ -314,19 +343,25 @@ def _request(
             elif not payload:
                 result = HopResult(ok=True, status=resp.status, body=None)
             else:
-                try:
-                    parsed = _loads_response(payload)
-                except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
-                    result = HopResult(ok=False, status=resp.status, error="bad_json", body=payload[:120])
+                payload, gzip_overflow, gzip_bad = _unwrap_body(payload, resp.headers)
+                if gzip_bad:
+                    result = HopResult(ok=False, status=resp.status, error="bad_json", body=b"gzip")
+                elif gzip_overflow:
+                    result = HopResult(ok=False, error="transport", body="response_too_large")
                 else:
-                    if isinstance(parsed, dict) and _bad_flag(parsed):
-                        result = HopResult(ok=False, status=resp.status, error="bad_json", body=parsed)
-                    elif isinstance(parsed, dict) and (
-                        parsed.get("accepted") is False or parsed.get("posted") is False
-                    ):
-                        result = HopResult(ok=False, status=resp.status, error="declined", body=parsed)
+                    try:
+                        parsed = _loads_response(payload)
+                    except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
+                        result = HopResult(ok=False, status=resp.status, error="bad_json", body=payload[:120])
                     else:
-                        result = HopResult(ok=True, status=resp.status, body=parsed)
+                        if isinstance(parsed, dict) and _bad_flag(parsed):
+                            result = HopResult(ok=False, status=resp.status, error="bad_json", body=parsed)
+                        elif isinstance(parsed, dict) and (
+                            parsed.get("accepted") is False or parsed.get("posted") is False
+                        ):
+                            result = HopResult(ok=False, status=resp.status, error="declined", body=parsed)
+                        else:
+                            result = HopResult(ok=True, status=resp.status, body=parsed)
     except urllib.error.HTTPError as exc:
         try:
             _read_capped(exc)
@@ -413,6 +448,9 @@ class _Track:
         self.seen = seen
         self.cursor = cursor
         self.boots = boots
+        # Ids a boot change just forgot. A merge must not copy them back
+        # out of the previous state file.
+        self.dropped: set[str] = set()
 
 
 def _load_state(path: str) -> tuple[_Track, int]:
@@ -436,16 +474,34 @@ def _save_state(path: str, track: _Track) -> bool:
     try:
         dest = Path(path)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        payload = json.dumps({
-            "version": 2,
-            "seen": sorted(track.seen),
-            "cursor": track.cursor,
-            "boots": track.boots,
-        })
-        tmp = dest.with_name(dest.name + ".tmp")
-        tmp.write_text(payload, encoding="utf-8")
-        tmp.replace(dest)
-        return True
+        lock_path = dest.with_name(dest.name + ".lock")
+        with open(lock_path, "a+", encoding="utf-8") as lock:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+            try:
+                # Another process may have saved ids while we were forwarding.
+                # Merge them so the last rename does not drop that set.
+                if dest.is_file():
+                    other, failed = _load_state(str(dest))
+                    if failed == 0:
+                        track.seen.update(other.seen - track.dropped)
+                        if not track.cursor and not track.dropped:
+                            track.cursor = other.cursor
+                        for key, value in other.boots.items():
+                            track.boots.setdefault(key, value)
+                payload = json.dumps({
+                    "version": 2,
+                    "seen": sorted(track.seen),
+                    "cursor": track.cursor,
+                    "boots": track.boots,
+                })
+                tmp = dest.with_name(
+                    f".{dest.name}.{os.getpid()}.{threading.get_ident()}.tmp"
+                )
+                tmp.write_text(payload, encoding="utf-8")
+                tmp.replace(dest)
+                return True
+            finally:
+                fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
     except OSError:
         return False
 
@@ -525,12 +581,14 @@ def _note_boot(track: _Track, side: str, boot: str) -> bool:
     track.boots[side] = boot
     if not previous:
         return False
+    before = set(track.seen)
     if side == "cyclekernal":
         track.seen = {item for item in track.seen if item.startswith(("ck-mood-", "ck-health-", "ck-evidence-"))}
         track.cursor = ""
     else:
         track.seen = {item for item in track.seen if not item.startswith(("ck-mood-", "ck-health-", "ck-evidence-"))}
         track.cursor = ""
+    track.dropped.update(before - track.seen)
     return True
 
 
@@ -538,7 +596,11 @@ def _post_identity(post: dict) -> str:
     eid = post.get("id")
     if valid_id(eid):
         return str(eid)
+    # Invalid ids, including NFC and NFD spellings of the same glyph, are not
+    # folded. The hash includes the raw id so those spellings stay distinct.
+    raw = "" if eid is None else str(eid)
     projection = {
+        "id": raw,
         "run_id": str(post.get("run_id") or ""),
         "agent": str(post.get("agent") or ""),
         "kind": str(post.get("kind") or ""),
@@ -727,6 +789,7 @@ def _empty_stats(state_errors: int) -> dict:
         "conflicts": 0,
         "redirects": 0,
         "reconciled": 0,
+        "cycle_errors": 0,
     }
 
 
@@ -928,7 +991,7 @@ def relay_loop(
                     counter="mood_mirrored",
                 ):
                     transport = True
-                resent = stats["reconciled"]
+                resent = int(stats.get("reconciled") or 0)
                 if _mirror(
                     cfg,
                     stats,
@@ -945,12 +1008,15 @@ def relay_loop(
                     transport = True
                 _remember(stats, cfg.state_path, track)
                 if transport:
-                    override = stats.pop("_sleep_override", None)
+                    override = stats.pop("_sleep_override", None) if isinstance(stats, dict) else None
                     delay = min(backoff, cfg.backoff_max)
                     if isinstance(override, (int, float)):
                         delay = min(float(override), cfg.backoff_max)
-                    stats["backoffs"] += 1
-                    stats["last_backoff_s"] = delay
+                    try:
+                        stats["backoffs"] = int(stats.get("backoffs") or 0) + 1
+                        stats["last_backoff_s"] = delay
+                    except Exception:
+                        pass
                     backoff = min(backoff * 2, cfg.backoff_max)
                     if delay > 0:
                         _sleep(delay)
@@ -958,8 +1024,16 @@ def relay_loop(
                     backoff = cfg.backoff_base
                     if interval > 0:
                         _sleep(interval)
-                cycle += 1
+            except Exception:
+                text = traceback.format_exc()
+                try:
+                    stats["cycle_errors"] = int(stats.get("cycle_errors") or 0) + 1
+                    stats["last_cycle_error"] = text[-4000:]
+                except Exception:
+                    pass
+                log.error("relay cycle failed\n%s", text)
             finally:
+                cycle += 1
                 _cycle_deadline.reset(token_deadline)
     finally:
         _cycle_breaker.reset(token_breaker)

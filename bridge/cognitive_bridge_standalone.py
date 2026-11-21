@@ -131,8 +131,14 @@ def list_events():
 
 
 if __name__ == "__main__":
+    import sys
+
     import uvicorn
 
     host = os.environ.get("CK_HOST", "127.0.0.1")
     port = int(os.environ.get("CK_PORT", "8090"))
-    uvicorn.run(app, host=host, port=port)
+    try:
+        uvicorn.run(app, host=host, port=port)
+    except OSError as exc:
+        sys.stderr.write(f"cyclekernal shim bind failed: {exc.errno} {exc.strerror}\n")
+        raise SystemExit(1)

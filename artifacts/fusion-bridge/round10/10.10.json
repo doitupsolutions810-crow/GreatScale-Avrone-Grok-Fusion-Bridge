@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-20T19:58:04.531775-05:00",
+  "case": "10.10",
+  "title": "missing role field",
+  "result": "pass",
+  "detail": "The old entry forwarded with an empty role. The new entry kept its role.",
+  "simulated": null,
+  "traceback": null
+}

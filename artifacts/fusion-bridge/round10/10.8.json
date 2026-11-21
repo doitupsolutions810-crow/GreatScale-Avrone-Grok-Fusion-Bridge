@@ -1,0 +1,14 @@
+{
+  "ts": "2026-11-20T19:58:02.706516-05:00",
+  "case": "10.8",
+  "title": "timeout mid-read",
+  "result": "pass",
+  "detail": "Headers and one byte were sent, then the body stalled. The relay returned in 0.502s. Deadline and breaker stayed on.",
+  "simulated": null,
+  "traceback": null,
+  "extra": {
+    "elapsed_s": 0.502,
+    "timeouts": 1,
+    "circuit_opened": 1
+  }
+}

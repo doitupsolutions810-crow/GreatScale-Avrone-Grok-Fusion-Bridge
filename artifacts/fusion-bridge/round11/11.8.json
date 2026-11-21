@@ -1,0 +1,32 @@
+{
+  "ts": "2026-11-20T19:58:10.607791-05:00",
+  "case": "11.8",
+  "title": "two relays, one dedup store",
+  "result": "pass",
+  "detail": "The second process started 0.021s after the first. Both exited 0. The state file is valid JSON and contains both ids. The peer stored each id once.",
+  "simulated": null,
+  "traceback": null,
+  "extra": {
+    "start_gap_s": 0.021,
+    "left": {
+      "ok": true,
+      "forwarded": 2,
+      "state_errors": 0,
+      "cycles": 1,
+      "trace": null
+    },
+    "right": {
+      "ok": true,
+      "forwarded": 0,
+      "state_errors": 0,
+      "cycles": 1,
+      "trace": null
+    },
+    "seen": [
+      "ck-health-2176a55c4f4f",
+      "ck-mood-5a564f509a19",
+      "duo000000001",
+      "duo000000002"
+    ]
+  }
+}

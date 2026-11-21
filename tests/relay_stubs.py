@@ -71,6 +71,8 @@ class ContractStub:
         self.bodies: list[tuple[str, bytes]] = []
         self.events_script: list[dict] = []
         self.legacy_bare_id = False
+        self.extra_headers: dict[str, dict] = {}
+        self.status_for: dict[str, int] = {}
         self.port = 0
         self.base = ""
         self._httpd: ThreadingHTTPServer | None = None
@@ -194,7 +196,8 @@ class _Handler(BaseHTTPRequestHandler):
             self._send(forced, {"detail": "forced failure"})
             return
         if raw is not None:
-            self._send(200, raw=raw)
+            code = int(stub.status_for.get(path, 200))
+            self._send(code, raw=raw, extra=stub.extra_headers.get(path))
             return
         if stub.kind == "avrone":
             self._avrone(method, path, query, body)

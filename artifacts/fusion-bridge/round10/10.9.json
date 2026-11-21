@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-20T19:58:03.519650-05:00",
+  "case": "10.9",
+  "title": "ENOSPC on the dedup store",
+  "result": "pass",
+  "detail": "Path.write_text raised ENOSPC. state_errors incremented. The post was still forwarded. The loop did not raise.",
+  "simulated": "Path.write_text raised OSError(ENOSPC). The disk was not filled.",
+  "traceback": null
+}

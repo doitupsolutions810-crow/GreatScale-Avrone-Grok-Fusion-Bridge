@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-20T19:58:08.488238-05:00",
+  "case": "11.6",
+  "title": "emoji and zero-width text",
+  "result": "pass",
+  "detail": "Emoji-only text and a zero-width joiner inside text were forwarded. beta_t still rejects the format character. That check is syntax, not a physical result.",
+  "simulated": null,
+  "traceback": null
+}

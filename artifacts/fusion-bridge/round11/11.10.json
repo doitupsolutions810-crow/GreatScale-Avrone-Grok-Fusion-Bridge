@@ -1,0 +1,14 @@
+{
+  "ts": "2026-11-20T19:58:12.118426-05:00",
+  "case": "11.10",
+  "title": "stats mutated mid-cycle",
+  "result": "pass",
+  "detail": "Another thread added a key and deleted forwarded while the loop ran. relay_loop returned a dict.",
+  "simulated": null,
+  "traceback": null,
+  "extra": {
+    "cycle_errors": 0,
+    "delivered": true,
+    "cycles": 2
+  }
+}

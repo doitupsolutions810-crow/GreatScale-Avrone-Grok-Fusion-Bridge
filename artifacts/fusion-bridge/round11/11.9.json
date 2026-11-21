@@ -1,0 +1,13 @@
+{
+  "ts": "2026-11-20T19:58:11.107010-05:00",
+  "case": "11.9",
+  "title": "trailing slash on base URLs",
+  "result": "pass",
+  "detail": "AVRONE_BASE and CK_BASE with a trailing slash still produced single-slash paths, and the post was forwarded. bridge/greatscale_evidence.py is not on this branch. origin/main has that path as the word PLACEHOLDER and was not merged.",
+  "simulated": null,
+  "traceback": null,
+  "extra": {
+    "blackboard": "http://127.0.0.1:35961/api/blackboard",
+    "events": "http://127.0.0.1:39275/v1/events"
+  }
+}

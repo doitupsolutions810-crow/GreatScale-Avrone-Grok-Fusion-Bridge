@@ -1,0 +1,13 @@
+{
+  "ts": "2026-11-20T19:58:01.185109-05:00",
+  "case": "10.6",
+  "title": "100 MB payload field",
+  "result": "pass",
+  "detail": "The field was cut before json.dumps. The wire body was 105 bytes. Elapsed 0.002s.",
+  "simulated": null,
+  "traceback": null,
+  "extra": {
+    "elapsed_s": 0.002,
+    "wire_bytes": 105
+  }
+}

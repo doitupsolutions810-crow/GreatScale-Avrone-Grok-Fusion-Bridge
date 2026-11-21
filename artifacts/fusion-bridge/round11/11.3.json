@@ -1,0 +1,13 @@
+{
+  "ts": "2026-11-20T19:58:06.570063-05:00",
+  "case": "11.3",
+  "title": "mixed-case UUID ids",
+  "result": "pass",
+  "detail": "Dedup is case-sensitive in the event log, the board, and the relay. The two UUIDs were stored as two events.",
+  "simulated": null,
+  "traceback": null,
+  "extra": {
+    "lower": "123e4567-e89b-12d3-a456-426614174000",
+    "upper": "123E4567-E89B-12D3-A456-426614174000"
+  }
+}

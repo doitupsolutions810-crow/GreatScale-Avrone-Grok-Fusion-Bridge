@@ -1,0 +1,12 @@
+{
+  "ts": "2026-11-20T19:58:00.107755-05:00",
+  "case": "10.5",
+  "title": "deleted working directory",
+  "result": "pass",
+  "detail": "The relay forwarded the post without a working directory.",
+  "simulated": "rmdir of the process cwd succeeded (no EBUSY). os.getcwd was then patched to raise FileNotFoundError during relay_loop. State and peer URLs were absolute. /etc was not changed.",
+  "traceback": null,
+  "extra": {
+    "rmdir_errno": null
+  }
+}

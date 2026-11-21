@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-20T19:57:59.097737-05:00",
+  "case": "10.4",
+  "title": "unreadable resolver",
+  "result": "pass",
+  "detail": "The first getaddrinfo raised EACCES. The hop soft-failed and the breaker opened. After the cooldown the next cycle forwarded the post.",
+  "simulated": "socket.getaddrinfo raised OSError(EACCES) once. /etc/hosts was not modified. Breaker threshold stayed 1.",
+  "traceback": null
+}

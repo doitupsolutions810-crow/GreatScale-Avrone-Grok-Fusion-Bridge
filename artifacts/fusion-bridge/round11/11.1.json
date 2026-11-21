@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-20T19:58:05.543412-05:00",
+  "case": "11.1",
+  "title": "206 truncated JSON",
+  "result": "pass",
+  "detail": "The partial body was malformed and was not acked. The next cycle forwarded a whole post.",
+  "simulated": null,
+  "traceback": null
+}

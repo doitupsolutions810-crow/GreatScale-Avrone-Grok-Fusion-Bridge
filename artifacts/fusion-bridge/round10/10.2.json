@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-20T19:57:57.523806-05:00",
+  "case": "10.2",
+  "title": "unsolicited gzip",
+  "result": "pass",
+  "detail": "The relay does not send Accept-Encoding. A gzip /health body was inflated and mirrored once.",
+  "simulated": null,
+  "traceback": null
+}

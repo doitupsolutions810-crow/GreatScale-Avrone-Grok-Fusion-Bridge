@@ -21,8 +21,12 @@ from tests.relay_stubs import ContractStub
 def _rss_kb(pid: int | None = None) -> dict[str, int]:
     import os
     pid = pid or os.getpid()
-    out = {"vm_rss_kb": 0, "vm_hwm_kb": 0}
-    text = Path(f"/proc/{pid}/status").read_text(encoding="utf-8", errors="replace")
+    out = {"vm_rss_kb": 0, "vm_hwm_kb": 0, "unreadable": 0}
+    try:
+        text = Path(f"/proc/{pid}/status").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        out["unreadable"] = 1
+        return out
     for line in text.splitlines():
         if line.startswith("VmRSS:"):
             out["vm_rss_kb"] = int(line.split()[1])

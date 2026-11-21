@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-20T19:58:01.701475-05:00",
+  "case": "10.7",
+  "title": "empty /health body",
+  "result": "pass",
+  "detail": "Three cycles. An empty 200 was malformed. No health mirror was posted.",
+  "simulated": null,
+  "traceback": null
+}

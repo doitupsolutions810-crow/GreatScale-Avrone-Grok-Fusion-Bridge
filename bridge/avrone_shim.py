@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hmac
 import os
+import sys
 import threading
 import uuid
 
@@ -97,4 +98,8 @@ def health():
 if __name__ == "__main__":
     host = os.environ.get("AVRONE_HOST", "127.0.0.1")
     port = int(os.environ.get("AVRONE_PORT", "8710"))
-    app.run(host=host, port=port, debug=False)
+    try:
+        app.run(host=host, port=port, debug=False)
+    except OSError as exc:
+        sys.stderr.write(f"avrone shim bind failed: {exc.errno} {exc.strerror}\n")
+        raise SystemExit(1)

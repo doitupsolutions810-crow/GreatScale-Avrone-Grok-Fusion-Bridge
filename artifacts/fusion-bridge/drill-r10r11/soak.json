@@ -1,0 +1,456 @@
+{
+  "label": "new-soak-harness",
+  "seconds_requested": 60.0,
+  "seconds_measured": 60.000064760999976,
+  "target_hz": 1000.0,
+  "lambda_offered_per_s": 999.9989206511653,
+  "mu_delivered_per_s": 999.2322548119995,
+  "queue_max": 256,
+  "peak_backlog": 7,
+  "end_backlog": 0,
+  "drain_s": 6.742000095982803e-06,
+  "counts": {
+    "offered": 60000,
+    "queued": 59954,
+    "rejected_late": 46,
+    "rejected_backpressure": 0,
+    "delivered": 59954,
+    "duplicate": 0,
+    "failed_http": 0
+  },
+  "lost": 0,
+  "samples": [
+    {
+      "t_s": 0.0,
+      "backlog": 1,
+      "offered": 1,
+      "delivered": 0,
+      "vm_rss_kb": 27004
+    },
+    {
+      "t_s": 1.0,
+      "backlog": 0,
+      "offered": 1001,
+      "delivered": 1000,
+      "vm_rss_kb": 29496
+    },
+    {
+      "t_s": 2.0,
+      "backlog": 0,
+      "offered": 2001,
+      "delivered": 2000,
+      "vm_rss_kb": 31092
+    },
+    {
+      "t_s": 3.001,
+      "backlog": 0,
+      "offered": 3002,
+      "delivered": 3001,
+      "vm_rss_kb": 32708
+    },
+    {
+      "t_s": 4.002,
+      "backlog": 0,
+      "offered": 4003,
+      "delivered": 4002,
+      "vm_rss_kb": 34160
+    },
+    {
+      "t_s": 5.002,
+      "backlog": 0,
+      "offered": 5003,
+      "delivered": 5003,
+      "vm_rss_kb": 35620
+    },
+    {
+      "t_s": 6.002,
+      "backlog": 0,
+      "offered": 6003,
+      "delivered": 6002,
+      "vm_rss_kb": 37348
+    },
+    {
+      "t_s": 7.003,
+      "backlog": 0,
+      "offered": 7004,
+      "delivered": 7003,
+      "vm_rss_kb": 38792
+    },
+    {
+      "t_s": 8.004,
+      "backlog": 0,
+      "offered": 8005,
+      "delivered": 8004,
+      "vm_rss_kb": 40256
+    },
+    {
+      "t_s": 9.005,
+      "backlog": 0,
+      "offered": 9006,
+      "delivered": 9005,
+      "vm_rss_kb": 41848
+    },
+    {
+      "t_s": 10.006,
+      "backlog": 0,
+      "offered": 10007,
+      "delivered": 10006,
+      "vm_rss_kb": 43296
+    },
+    {
+      "t_s": 11.006,
+      "backlog": 0,
+      "offered": 11007,
+      "delivered": 11006,
+      "vm_rss_kb": 45212
+    },
+    {
+      "t_s": 12.006,
+      "backlog": 0,
+      "offered": 12007,
+      "delivered": 12006,
+      "vm_rss_kb": 46660
+    },
+    {
+      "t_s": 13.007,
+      "backlog": 0,
+      "offered": 13008,
+      "delivered": 13007,
+      "vm_rss_kb": 48112
+    },
+    {
+      "t_s": 14.008,
+      "backlog": 0,
+      "offered": 14009,
+      "delivered": 14008,
+      "vm_rss_kb": 49640
+    },
+    {
+      "t_s": 15.009,
+      "backlog": 0,
+      "offered": 15010,
+      "delivered": 15009,
+      "vm_rss_kb": 51092
+    },
+    {
+      "t_s": 16.01,
+      "backlog": 0,
+      "offered": 16011,
+      "delivered": 16010,
+      "vm_rss_kb": 52536
+    },
+    {
+      "t_s": 17.01,
+      "backlog": 0,
+      "offered": 17011,
+      "delivered": 17010,
+      "vm_rss_kb": 53984
+    },
+    {
+      "t_s": 18.011,
+      "backlog": 0,
+      "offered": 18012,
+      "delivered": 18011,
+      "vm_rss_kb": 55548
+    },
+    {
+      "t_s": 19.011,
+      "backlog": 0,
+      "offered": 19012,
+      "delivered": 19011,
+      "vm_rss_kb": 57004
+    },
+    {
+      "t_s": 20.012,
+      "backlog": 0,
+      "offered": 20013,
+      "delivered": 20012,
+      "vm_rss_kb": 58448
+    },
+    {
+      "t_s": 21.012,
+      "backlog": 0,
+      "offered": 21013,
+      "delivered": 21012,
+      "vm_rss_kb": 59892
+    },
+    {
+      "t_s": 22.013,
+      "backlog": 0,
+      "offered": 22014,
+      "delivered": 22013,
+      "vm_rss_kb": 62704
+    },
+    {
+      "t_s": 23.014,
+      "backlog": 0,
+      "offered": 23015,
+      "delivered": 23014,
+      "vm_rss_kb": 64152
+    },
+    {
+      "t_s": 24.014,
+      "backlog": 0,
+      "offered": 24015,
+      "delivered": 24014,
+      "vm_rss_kb": 65608
+    },
+    {
+      "t_s": 25.015,
+      "backlog": 0,
+      "offered": 25016,
+      "delivered": 25015,
+      "vm_rss_kb": 67048
+    },
+    {
+      "t_s": 26.015,
+      "backlog": 0,
+      "offered": 26016,
+      "delivered": 26015,
+      "vm_rss_kb": 68512
+    },
+    {
+      "t_s": 27.016,
+      "backlog": 0,
+      "offered": 27017,
+      "delivered": 27016,
+      "vm_rss_kb": 69948
+    },
+    {
+      "t_s": 28.017,
+      "backlog": 0,
+      "offered": 28018,
+      "delivered": 28017,
+      "vm_rss_kb": 71616
+    },
+    {
+      "t_s": 29.018,
+      "backlog": 0,
+      "offered": 29019,
+      "delivered": 29018,
+      "vm_rss_kb": 73072
+    },
+    {
+      "t_s": 30.019,
+      "backlog": 0,
+      "offered": 30020,
+      "delivered": 30019,
+      "vm_rss_kb": 74532
+    },
+    {
+      "t_s": 31.019,
+      "backlog": 0,
+      "offered": 31020,
+      "delivered": 31019,
+      "vm_rss_kb": 75980
+    },
+    {
+      "t_s": 32.019,
+      "backlog": 0,
+      "offered": 32020,
+      "delivered": 32019,
+      "vm_rss_kb": 77436
+    },
+    {
+      "t_s": 33.02,
+      "backlog": 0,
+      "offered": 33021,
+      "delivered": 33020,
+      "vm_rss_kb": 78872
+    },
+    {
+      "t_s": 34.02,
+      "backlog": 0,
+      "offered": 34021,
+      "delivered": 34020,
+      "vm_rss_kb": 80320
+    },
+    {
+      "t_s": 35.02,
+      "backlog": 0,
+      "offered": 35021,
+      "delivered": 35020,
+      "vm_rss_kb": 82080
+    },
+    {
+      "t_s": 36.021,
+      "backlog": 0,
+      "offered": 36022,
+      "delivered": 36021,
+      "vm_rss_kb": 83544
+    },
+    {
+      "t_s": 37.021,
+      "backlog": 0,
+      "offered": 37022,
+      "delivered": 37021,
+      "vm_rss_kb": 85008
+    },
+    {
+      "t_s": 38.021,
+      "backlog": 0,
+      "offered": 38022,
+      "delivered": 38021,
+      "vm_rss_kb": 86468
+    },
+    {
+      "t_s": 39.022,
+      "backlog": 0,
+      "offered": 39023,
+      "delivered": 39022,
+      "vm_rss_kb": 87924
+    },
+    {
+      "t_s": 40.022,
+      "backlog": 0,
+      "offered": 40023,
+      "delivered": 40022,
+      "vm_rss_kb": 89368
+    },
+    {
+      "t_s": 41.023,
+      "backlog": 0,
+      "offered": 41024,
+      "delivered": 41023,
+      "vm_rss_kb": 90816
+    },
+    {
+      "t_s": 42.023,
+      "backlog": 0,
+      "offered": 42024,
+      "delivered": 42023,
+      "vm_rss_kb": 92256
+    },
+    {
+      "t_s": 43.024,
+      "backlog": 0,
+      "offered": 43025,
+      "delivered": 43024,
+      "vm_rss_kb": 93712
+    },
+    {
+      "t_s": 44.025,
+      "backlog": 0,
+      "offered": 44026,
+      "delivered": 44025,
+      "vm_rss_kb": 97200
+    },
+    {
+      "t_s": 45.026,
+      "backlog": 0,
+      "offered": 45027,
+      "delivered": 45026,
+      "vm_rss_kb": 98652
+    },
+    {
+      "t_s": 46.026,
+      "backlog": 7,
+      "offered": 46027,
+      "delivered": 46019,
+      "vm_rss_kb": 100100
+    },
+    {
+      "t_s": 47.027,
+      "backlog": 0,
+      "offered": 47028,
+      "delivered": 47028,
+      "vm_rss_kb": 101568
+    },
+    {
+      "t_s": 48.028,
+      "backlog": 0,
+      "offered": 48029,
+      "delivered": 47982,
+      "vm_rss_kb": 102952
+    },
+    {
+      "t_s": 49.028,
+      "backlog": 0,
+      "offered": 49029,
+      "delivered": 48982,
+      "vm_rss_kb": 104412
+    },
+    {
+      "t_s": 50.029,
+      "backlog": 0,
+      "offered": 50030,
+      "delivered": 49983,
+      "vm_rss_kb": 105848
+    },
+    {
+      "t_s": 51.029,
+      "backlog": 0,
+      "offered": 51030,
+      "delivered": 50983,
+      "vm_rss_kb": 107304
+    },
+    {
+      "t_s": 52.029,
+      "backlog": 0,
+      "offered": 52030,
+      "delivered": 51983,
+      "vm_rss_kb": 108748
+    },
+    {
+      "t_s": 53.029,
+      "backlog": 0,
+      "offered": 53030,
+      "delivered": 52983,
+      "vm_rss_kb": 110192
+    },
+    {
+      "t_s": 54.03,
+      "backlog": 0,
+      "offered": 54031,
+      "delivered": 53984,
+      "vm_rss_kb": 111644
+    },
+    {
+      "t_s": 55.031,
+      "backlog": 0,
+      "offered": 55032,
+      "delivered": 54985,
+      "vm_rss_kb": 113088
+    },
+    {
+      "t_s": 56.031,
+      "backlog": 0,
+      "offered": 56032,
+      "delivered": 55985,
+      "vm_rss_kb": 114540
+    },
+    {
+      "t_s": 57.032,
+      "backlog": 0,
+      "offered": 57033,
+      "delivered": 56986,
+      "vm_rss_kb": 115984
+    },
+    {
+      "t_s": 58.033,
+      "backlog": 0,
+      "offered": 58034,
+      "delivered": 57987,
+      "vm_rss_kb": 117432
+    },
+    {
+      "t_s": 59.033,
+      "backlog": 0,
+      "offered": 59034,
+      "delivered": 58987,
+      "vm_rss_kb": 118876
+    }
+  ],
+  "rss_start_kb": {
+    "vm_rss_kb": 26976,
+    "vm_hwm_kb": 26976,
+    "unreadable": 0
+  },
+  "rss_end_kb": {
+    "vm_rss_kb": 120280,
+    "vm_hwm_kb": 120280,
+    "unreadable": 0
+  },
+  "rss_peak_hwm_kb": 120280,
+  "stored_events": 59954
+}

@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-20T19:58:06.058110-05:00",
+  "case": "11.2",
+  "title": "204 No Content",
+  "result": "pass",
+  "detail": "204 counted as forwarded. It was not an upstream error. The id was not sent again.",
+  "simulated": null,
+  "traceback": null
+}

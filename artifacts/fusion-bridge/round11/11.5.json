@@ -1,0 +1,14 @@
+{
+  "ts": "2026-11-20T19:58:07.986793-05:00",
+  "case": "11.5",
+  "title": "NTP step of one hour",
+  "result": "pass",
+  "detail": "time.time jumped forward 3600s during the request. The cycle still ended in 0.414s because the deadline and breaker use time.monotonic.",
+  "simulated": "time.time was patched to add 3600 after 50ms. time.monotonic was not patched.",
+  "traceback": null,
+  "extra": {
+    "elapsed_s": 0.414,
+    "timeouts": 1,
+    "deadline_stops": 0
+  }
+}

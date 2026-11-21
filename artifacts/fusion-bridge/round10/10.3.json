@@ -1,0 +1,17 @@
+{
+  "ts": "2026-11-20T19:57:58.033951-05:00",
+  "case": "10.3",
+  "title": "NFC vs NFD ids",
+  "result": "pass",
+  "detail": "Dedup does not normalize. The event log, the board, and the relay all keep NFC and NFD as distinct. The spellings are not valid wire ids, so the relay hashes each raw spelling. The hashes differ.",
+  "simulated": null,
+  "traceback": null,
+  "extra": {
+    "nfc": "caf\u00e9-note",
+    "nfd": "cafe\u0301-note",
+    "wire_ids": [
+      "h-096ec76b0953",
+      "h-7c2771708eed"
+    ]
+  }
+}
