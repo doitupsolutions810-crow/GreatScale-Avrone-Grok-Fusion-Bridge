@@ -1,0 +1,43 @@
+name: Fusion Relay Compose Verification
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "bridge/**"
+      - "tests/**"
+      - "docker-compose.hardened.yml"
+      - "Dockerfile.*"
+      - "verify.sh"
+      - "requirements.txt"
+      - "ROUND6_SUMMARY.md"
+      - ".github/workflows/fusion-relay-compose.yml"
+  push:
+    branches: [cursor/edge-hardened-relay-94b8]
+    paths:
+      - "bridge/**"
+      - "tests/**"
+      - "docker-compose.hardened.yml"
+      - "Dockerfile.*"
+      - "verify.sh"
+      - "requirements.txt"
+      - ".github/workflows/fusion-relay-compose.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  compose-relay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      FUSION_TOKEN: fusion-ci-token
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check Docker Engine and Compose
+        run: |
+          docker info
+          docker compose version
+      - name: Run container-to-container smoke and fault drill
+        run: ./verify.sh
