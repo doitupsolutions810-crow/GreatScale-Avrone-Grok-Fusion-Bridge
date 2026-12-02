@@ -13,7 +13,7 @@ services:
       context: .
       dockerfile: Dockerfile.peer
     image: ${AVRONE_IMAGE:-fusion-avrone:edge}
-    command: ["python", "-m", "bridge.harness", "serve", "--role", "avrone", "--host", "0.0.0.0", "--port", "8710"]
+    command: ["python", "-m", "bridge.harness", "serve", "--role", "avrone", "--host", "0.0.0.0", "--port", "8710", "--token", "${FUSION_TOKEN:-fusion-test-token}"]
     mem_limit: 256m
     cpus: 0.5
     read_only: true
@@ -21,6 +21,7 @@ services:
       - /tmp
     environment:
       AVRONE_PORT: "8710"
+      FUSION_TOKEN: ${FUSION_TOKEN:-fusion-test-token}
     networks: [fusion]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8710/api/status')"]
@@ -33,7 +34,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.peer
-    command: ["python", "-m", "bridge.harness", "serve", "--role", "ck", "--host", "0.0.0.0", "--port", "8090"]
+    command: ["python", "-m", "bridge.harness", "serve", "--role", "ck", "--host", "0.0.0.0", "--port", "8090", "--token", "${FUSION_TOKEN:-fusion-test-token}"]
+    environment:
+      FUSION_TOKEN: ${FUSION_TOKEN:-fusion-test-token}
     read_only: true
     tmpfs:
       - /tmp
@@ -61,7 +64,7 @@ services:
     environment:
       AVRONE_BASE: http://avrone:8710
       CK_BASE: http://cognitive-bridge:8090
-      FUSION_TOKEN: ${FUSION_TOKEN:-}
+      FUSION_TOKEN: ${FUSION_TOKEN:-fusion-test-token}
       FUSION_STATE_PATH: /tmp/seen.json
       FUSION_CYCLES: "0"
       FUSION_HOST_MAP: avrone=avrone,cognitive-bridge=cognitive-bridge
@@ -79,5 +82,8 @@ services:
       dockerfile: Dockerfile.runner
     environment:
       FUSION_DOCKER: real
+      FUSION_TOKEN: ${FUSION_TOKEN:-fusion-test-token}
+      AVRONE_BASE: http://avrone:8710
+      CK_BASE: http://cognitive-bridge:8090
     networks: [fusion]
     command: ["python", "-m", "bridge.watchdog", "--", "python", "-m", "bridge.drill"]
