@@ -1,7 +1,5 @@
-# Real stack for a host where Docker works.
-# test-runner executes verify's drill with no suite timeout.
-# Avrone is pinned by digest after `docker build` (see AVRONE_IMAGE below).
-# This VM has no Docker daemon, so ./verify.sh uses the mock peers instead.
+# Local CI/acceptance stack. Avrone and CycleKernal are contract-faithful
+# harness peers, not production services. The default token is test-only.
 
 networks:
   fusion:
