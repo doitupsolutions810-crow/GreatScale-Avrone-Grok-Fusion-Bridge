@@ -8,6 +8,10 @@ Avrone speaks `GET/POST /api/blackboard`, `GET /api/status`, and `X-Admin-Token`
 ./verify.sh
 ```
 
-`verify.sh` runs `bridge/drill.py` under `bridge/watchdog.py`. There is no suite timeout. If Docker is running, that same drill runs in the `test-runner` service from `docker-compose.hardened.yml`. This environment has no Docker daemon, so the drill uses mock peers for the partition, DNS, toxiproxy, read-only root, and image-pull rounds and says so in `ROUND6_SUMMARY.md`.
+When Docker is available, `verify.sh` validates Compose configuration, builds and starts the Avrone and CycleKernal contract-peer containers plus the relay, and runs `bridge.compose_smoke` across the Compose network. The smoke performs an authenticated blackboard write, verifies idempotent replay, and confirms the relay delivered the event into the CycleKernal event log. It then runs the separate fault/edge/watchdog drill.
+
+The fault drill intentionally uses in-process fault peers for partition, DNS, delay, volume, restart and edge-case scenarios. Those scenarios are labelled as mocks in `ROUND6_SUMMARY.md`; the Compose smoke is the container-to-container test. The Compose peers are test harnesses, not production Avrone or CycleKernal services. Without Docker, only the in-process mock drill runs.
+
+The Compose default `FUSION_TOKEN` is a test-only value. Set it explicitly for non-CI environments and never reuse the test token as a production credential.
 
 Do not run two relays against one blackboard. The process entrypoint takes `FUSION_RELAY_LOCK`.
