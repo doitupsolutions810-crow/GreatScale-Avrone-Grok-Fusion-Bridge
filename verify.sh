@@ -18,7 +18,7 @@ if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
 
   compose config --quiet
   compose build avrone cognitive-bridge relay test-runner
-  compose up -d avrone cognitive-bridge relay
+  compose up -d avrone cognitive-bridge toxiproxy relay
 
   echo "COMPOSE SMOKE: authenticated Avrone blackboard -> live relay -> CycleKernal event log"
   compose run --rm --no-deps test-runner python -m bridge.compose_smoke
