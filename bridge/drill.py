@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SUMMARY = ROOT / "ROUND6_SUMMARY.md"
+SUMMARY = Path(os.environ.get("DRILL_SUMMARY_PATH", str(ROOT / "ROUND6_SUMMARY.md")) )
 
 
 def _rss_kb() -> int:
@@ -111,21 +111,44 @@ def phase_pytest() -> dict:
         capture_output=True,
         text=True,
     )
-    tail = (proc.stdout or "")[-1500:]
+    output = (proc.stdout or "") + "\\n" + (proc.stderr or "")
+    tail = output[-4000:]
+    if proc.returncode == 0:
+        detail = tail.strip().splitlines()[-1] if tail.strip() else "pytest passed"
+    else:
+        lines = [line for line in output.splitlines()
+                 if ("FAILED " in line or line.startswith("E ") or
+                     "short test summary info" in line or "AssertionError" in line)]
+        detail = "\\n".join(lines[-18:])[-2400:] or tail[-2400:]
     return {
         "name": "pytest",
         "round": "unit",
         "mode": "local",
         "status": "pass" if proc.returncode == 0 else "fail",
-        "detail": tail.strip().splitlines()[-1] if tail.strip() else f"exit {proc.returncode}",
+        "detail": detail,
         "log": tail,
     }
 
 
 def phase_integration() -> dict:
+    # This phase boots its own local test daemons inside the runner container.
+    # Do not inherit Compose service hostnames from test-runner's environment:
+    # these child processes bind to 127.0.0.1 in this container's namespace.
+    env = os.environ.copy()
+    env["AVRONE_BASE"] = "http://127.0.0.1:8710"
+    env["CK_BASE"] = "http://127.0.0.1:8090"
+    env["FUSION_STATE_PATH"] = f"/tmp/fusion-integration-{os.getpid()}.json"
+    env["FUSION_INTERVAL"] = "0"
+    env["FUSION_BACKOFF_BASE"] = "0.01"
+    env["FUSION_BACKOFF_MAX"] = "0.05"
+    env["FUSION_BREAKER_THRESHOLD"] = "0"
+    env["FUSION_CYCLE_DEADLINE"] = "0"
+    for key in ("AVRONE_ADMIN_TOKEN", "CK_FUSION_TOKEN", "FUSION_HOST_MAP"):
+        env.pop(key, None)
     proc = subprocess.run(
         [sys.executable, "test_integration.py"],
         cwd=str(ROOT / "bridge"),
+        env=env,
         capture_output=True,
         text=True,
     )
