@@ -1,5 +1,8 @@
 # Round 6 summary
 
+## Verification boundary
+
+The historic measurements below were recorded in an environment without Docker; rounds 3–6 therefore used in-process mock peers. The current verification code adds a distinct Docker path: it starts Compose Avrone/CycleKernal contract peers plus the relay and runs `bridge.compose_smoke` across that network (authenticated blackboard post, idempotent replay and event delivery). The subsequent fault drill still uses synthetic peers and reports those fault phases as mocks. These Compose peers are harnesses, not production Avrone or CycleKernal services. The new hosted workflow must complete before this path is described as CI-verified.
 Docker verdict: **docker is not installed in this environment**.
 Rounds 3–6 ran against in-process stand-ins. The compose file describes the real stack (Avrone image pin, 256m/0.5 CPU, toxiproxy, read-only rootfs, test-runner) for a machine where Docker works.
 
