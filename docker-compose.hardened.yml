@@ -83,5 +83,11 @@ services:
       FUSION_TOKEN: ${FUSION_TOKEN:-fusion-test-token}
       AVRONE_BASE: http://avrone:8710
       CK_BASE: http://cognitive-bridge:8090
+      DRILL_SUMMARY_PATH: /tmp/ROUND6_SUMMARY.md
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTEST_ADDOPTS: "-p no:cacheprovider"
+    read_only: true
+    tmpfs:
+      - /tmp
     networks: [fusion]
     command: ["python", "-m", "bridge.watchdog", "--", "python", "-m", "bridge.drill"]
